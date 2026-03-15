@@ -1,0 +1,1590 @@
+/* ── Field validation ────────────────────────────────────── */
+
+.fieldError {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  font-size: 0.75rem;
+  color: #dc2626;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.inputError,
+.inputError:focus {
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12) !important;
+  background: #fff8f8 !important;
+}
+
+/* ─── Hero Section ─────────────────────────────────────────── */
+
+.main {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 70px; /* fixed navbar height */
+  color: white;
+  position: relative;
+  background-color: #f4f7fb; 
+}
+
+.bgImage {
+  object-fit: contain;
+  object-position: center;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* .overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(26, 46, 90,  0.45) 0%,
+    rgba(26, 46, 90,  0.20) 45%,
+    rgba(17, 30, 60,  0.70) 100%
+  );
+  z-index: 1;
+} */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1100px;
+  padding: 60px 24px 0;
+  position: relative;
+  z-index: 2;
+  gap: 60px;
+  justify-content: space-between;
+  min-height: calc(100vh - 70px);
+}
+
+.heroContent {
+  text-align: center;
+  padding-top: 20px;
+}
+
+.title {
+  font-size: 3.3rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: #fff;
+  direction: rtl;
+  text-align: center;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+.subtitle {
+  font-size: 1.3rem;
+  color: var(--white-80);
+  direction: rtl;
+  text-align: center;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* ─── Booking Card ──────────────────────────────────────────── */
+
+.bookingCard {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 20px;
+  box-shadow: 0 24px 64px rgba(26, 46, 90, 0.28), 0 2px 8px rgba(26, 46, 90, 0.10);
+  padding: 28px 32px;
+  width: 100%;
+  max-width: 1100px;
+  margin-bottom: -36px;
+  animation: slideUp 0.7s ease-out both;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bookingForm {
+  display: grid;
+  grid-template-columns: 1fr 45px 1fr 1fr 160px auto;
+  gap: 14px;
+  align-items: end;
+}
+
+.cityInputs {
+  display: contents;
+}
+
+/* ─── Form Fields ───────────────────────────────────────────── */
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  /* Reserve 18px at the bottom so the error message never shifts the layout */
+  padding-bottom: 18px;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--primary);
+  direction: rtl;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.labelIcon {
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+.select,
+.dateInput {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  background: #fff;
+  direction: rtl;
+  text-align: right;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  color: var(--text);
+  cursor: pointer;
+  font-family: inherit;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.select {
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='%23888'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") no-repeat left 12px center;
+  padding-left: 32px;
+}
+
+.dateInput {
+  direction: ltr;
+  text-align: left;
+  color-scheme: light;
+}
+
+.select:focus,
+.dateInput:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-10);
+}
+
+.select:hover,
+.dateInput:hover {
+  border-color: #aab4be;
+}
+
+.select option {
+  direction: rtl;
+  text-align: right;
+  font-weight: 500;
+}
+
+/* ─── Swap Button ───────────────────────────────────────────── */
+
+.swapButton {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--blue) 100%);
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 14px var(--primary-20);
+  margin-bottom: 3px;
+  flex-shrink: 0;
+}
+
+.swapButton:hover {
+  box-shadow: 0 6px 20px var(--blue-20);
+  transform: rotate(180deg);
+}
+
+.swapButton:active {
+  transform: rotate(180deg) scale(0.92);
+}
+
+/* ─── Passenger Counter ─────────────────────────────────────── */
+
+.counter {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.counter:hover {
+  border-color: #aab4be;
+}
+
+.counterButton {
+  background: var(--surface);
+  border: none;
+  width: 42px;
+  height: 100%;
+  cursor: pointer;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #444;
+  transition: background 0.2s ease, color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.counterButton:hover:not(:disabled) {
+  background: var(--primary);
+  color: #fff;
+}
+
+.counterButton:active:not(:disabled) {
+  background: var(--primary);
+  color: #fff;
+}
+
+.counterButton:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.counterValue {
+  flex: 1;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--primary);
+}
+
+/* ─── Search Button ─────────────────────────────────────────── */
+
+.searchButton {
+  height: 48px;
+  padding: 0 22px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+  align-self: end;
+  box-shadow: 0 4px 16px var(--accent-30);
+  letter-spacing: 0.3px;
+  direction: rtl;
+}
+
+.searchButton:hover {
+  opacity: 0.90;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--accent-30);
+}
+
+.searchButton:active {
+  transform: translateY(0);
+}
+
+/* ─── Featured Trips Section ────────────────────────────────── */
+
+.featuredSection {
+  width: 100%;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 80px 24px 70px; /* top padding accounts for bookingCard overlap */
+}
+
+.featuredInner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.sectionHeader {
+  text-align: center;
+  margin-bottom: 40px;
+  direction: rtl;
+}
+
+.sectionTitle {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.sectionCaption {
+  font-size: 1rem;
+  color: var(--text-faint);
+}
+
+/* ── Search Results Section ───────────────────────── */
+.searchResultsSection {
+  background: linear-gradient(180deg, #eef3ff 0%, var(--surface) 100%);
+  padding: 64px 0 44px;
+  border-bottom: 2px solid var(--border);
+}
+
+/* Banner bar sitting above the grid */
+.searchResultsHeader { 
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 22px;
+  box-shadow: 0 4px 16px rgba(15, 27, 51, 0.06);
+}
+
+.searchResultsMeta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.searchResultsIcon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary), var(--blue));
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.searchResultsTitle {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+
+.searchResultsCount {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.searchResultsCount strong {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.searchResultsTags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.searchTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.searchTagSep {
+  color: var(--text-faint);
+  font-size: 0.8rem;
+}
+
+.clearSearchBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.clearSearchBtn:hover {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+/* ── Sort bar ─────────────────────────────────────── */
+.sortBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.sortLabel {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.sortBtn {
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sortBtn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.sortBtnActive {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--white);
+}
+
+.tripsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.tripsEmpty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 30px 16px;
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  color: var(--text-muted);
+  background: var(--surface);
+}
+
+.tripCard {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.tripCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 4px;
+  background: var(--card-color, var(--primary));
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.tripCard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+  border-color: var(--border);
+}
+
+.tripCard:hover::before {
+  opacity: 1;
+}
+
+/* Company row */
+.tripCompany {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  direction: rtl;
+}
+
+.companyLogoWrap {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+  transition: box-shadow 0.25s ease;
+}
+
+.tripCard:hover .companyLogoWrap {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.logoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.companyInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.companyName {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.companyLabel {
+  font-size: 0.75rem;
+  color: var(--text-faint);
+  font-weight: 500;
+}
+
+/* Route row */
+.tripRoute {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+.routeCity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  direction: rtl;
+}
+
+.routeDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.cityName {
+  font-weight: 700;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.routeLine {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 4px;
+  justify-content: center;
+}
+
+.routeLineBar {
+  flex: 1;
+  height: 1px;
+  background: #dde3ec;
+  max-width: 30px;
+}
+
+.routeArrow {
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+/* Date/time row on trip card */
+.tripDateTime {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  direction: rtl;
+  padding: 8px 12px;
+  background: var(--surface);
+  border-radius: 8px;
+}
+
+.tripDateIcon {
+  font-size: 0.75rem;
+  color: var(--text-faint);
+}
+
+.tripDuration {
+  margin-right: auto;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* Footer row */
+.tripFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  direction: rtl;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-light);
+}
+
+.tripPrice {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  direction: rtl;
+}
+
+.priceValue {
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--primary);
+}
+
+.currency {
+  font-weight: 500;
+  font-size: 0.8rem;
+  color: var(--text-faint);
+}
+
+.tripSeats {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #27ae60;
+  background: #f0faf4;
+  border: 1px solid #c8edda;
+  padding: 4px 10px;
+  border-radius: 20px;
+  direction: rtl;
+}
+
+.seatIcon {
+  font-size: 0.75rem;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────── */
+
+@media (max-width: 1024px) {
+  .bookingForm {
+    grid-template-columns: 1fr 42px 1fr 1fr;
+    row-gap: 16px;
+  }
+
+  .searchButton {
+    grid-column: 1 / -1;
+    height: 48px;
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: 2.4rem;
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+  }
+
+  .hero {
+    padding: 40px 16px 0;
+    gap: 40px;
+  }
+
+  .bookingCard {
+    padding: 22px 18px;
+    border-radius: 14px;
+    margin-bottom: -28px;
+  }
+
+  .bookingForm {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .swapButton {
+    width: 42px;
+    height: 42px;
+    margin: 0 auto;
+    justify-self: center;
+  }
+
+  .searchButton {
+    width: 100%;
+  }
+
+  .featuredSection {
+    padding: 68px 16px 50px;
+  }
+
+  .tripsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .sectionTitle {
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.9rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .bookingCard {
+    padding: 18px 14px;
+    margin-bottom: -24px;
+  }
+
+  .label {
+    font-size: 0.78rem;
+  }
+
+  .featuredSection {
+    padding: 60px 12px 40px;
+  }
+
+  .tripsGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .companyLogoWrap {
+    width: 46px;
+    height: 46px;
+  }
+
+  .tripRoute {
+    padding: 10px 12px;
+  }
+}
+
+/* ─── Shared Inner Wrapper ───────────────────────────────────── */
+
+.sectionInner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ─── How It Works ───────────────────────────────────────────── */
+
+.howSection {
+  width: 100%;
+  background: #fff;
+  padding: 80px 24px;
+  border-top: 1px solid var(--border);
+}
+
+.stepsGrid {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  justify-content: center;
+}
+
+.stepCard {
+  flex: 1;
+  max-width: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: 32px 24px;
+  border-radius: 18px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+}
+
+.stepCard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.07);
+}
+
+.stepIconWrap {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.stepNumber {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--border);
+  line-height: 1;
+}
+
+.stepTitle {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  direction: rtl;
+}
+
+.stepDesc {
+  font-size: 0.88rem;
+  color: var(--text-faint);
+  line-height: 1.7;
+  direction: rtl;
+}
+
+.stepConnector {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  padding-bottom: 30px;
+}
+
+.stepConnector span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--border);
+}
+
+/* ─── Why Choose Us ──────────────────────────────────────────── */
+
+.whySection {
+  width: 100%;
+  background: var(--surface);
+  padding: 80px 24px;
+  border-top: 1px solid var(--border);
+}
+
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.featureCard {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  direction: rtl;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.featureCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.07);
+}
+
+.featureIcon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.featureTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.featureDesc {
+  font-size: 0.86rem;
+  color: var(--text-faint);
+  line-height: 1.7;
+}
+
+/* ─── Popular Routes ─────────────────────────────────────────── */
+
+.routesSection {
+  width: 100%;
+  background: #fff;
+  padding: 80px 24px;
+  border-top: 1px solid var(--border);
+}
+
+.routesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.routeCard {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  background: #fff;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.routeCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+  border-color: var(--primary);
+}
+
+.routeCardCities {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  direction: rtl;
+}
+
+.routeCardCity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.routeCardDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--primary);
+  flex-shrink: 0;
+}
+
+.routeCardDotOutline {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  flex-shrink: 0;
+}
+
+.routeCardMid {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 6px;
+  justify-content: center;
+}
+
+.routeCardLine {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+  max-width: 24px;
+}
+
+.routeCardDuration {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-faint);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2px 10px;
+  white-space: nowrap;
+}
+
+.routeCardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  direction: rtl;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-light);
+}
+
+.routeCardTrips {
+  font-size: 0.82rem;
+  color: #27ae60;
+  font-weight: 600;
+  background: #efffef;
+  border: 1px solid #c8edda;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.routeCardPrice {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* ─── CTA Banner ─────────────────────────────────────────────── */
+
+.ctaSection {
+  width: 100%;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary) 55%, var(--blue) 100%);
+  padding: 80px 24px;
+}
+
+.ctaInner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  direction: rtl;
+}
+
+.ctaText {
+  flex: 1;
+}
+
+.ctaTitle {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.ctaDesc {
+  font-size: 1rem;
+  color: var(--white-80);
+  line-height: 1.7;
+  max-width: 500px;
+}
+
+.ctaActions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.ctaBtnPrimary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 14px;
+  padding: 15px 28px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  direction: rtl;
+}
+
+.ctaBtnPrimary:hover {
+  opacity: 0.88;
+  transform: translateY(-2px);
+}
+
+.ctaBtnSecondary {
+  display: flex;
+  align-items: center;
+  background: transparent;
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-radius: 14px;
+  padding: 13px 28px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  direction: rtl;
+}
+
+.ctaBtnSecondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+/* ─── Responsive: New Sections ───────────────────────────────── */
+
+@media (max-width: 900px) {
+  .featuresGrid,
+  .routesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .howSection,
+  .whySection,
+  .routesSection,
+  .ctaSection {
+    padding: 60px 16px;
+  }
+
+  .stepsGrid {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .stepConnector {
+    flex-direction: row;
+    transform: rotate(90deg);
+    padding: 0;
+  }
+
+  .ctaInner {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+
+  .ctaDesc {
+    max-width: 100%;
+  }
+
+  .ctaActions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .ctaBtnPrimary,
+  .ctaBtnSecondary {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .featuresGrid,
+  .routesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .ctaTitle {
+    font-size: 1.6rem;
+  }
+}
+
+/* ─── Trip Details Modal ─────────────────────────────────────── */
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modal {
+  background: #fff;
+  border-radius: 22px;
+  width: 100%;
+  max-width: 480px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.22);
+  animation: modalSlideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  direction: rtl;
+}
+
+@keyframes modalSlideUp {
+  from { opacity: 0; transform: translateY(40px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)   scale(1); }
+}
+
+.modalStripe {
+  height: 6px;
+  width: 100%;
+}
+
+.modalClose {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: var(--surface);
+  border: none;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  transition: background 0.2s ease, color 0.2s ease;
+  z-index: 1;
+}
+
+.modalClose:hover {
+  background: #ffe5e5;
+  color: #c0392b;
+}
+
+/* Company */
+.modalCompany {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 24px 18px;
+}
+
+.modalLogoWrap {
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.modalLogo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modalCompanyName {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.modalCompanyLabel {
+  font-size: 0.82rem;
+  color: var(--text-faint);
+}
+
+.modalDivider {
+  border: none;
+  border-top: 1px solid var(--border-light);
+  margin: 0;
+}
+
+/* Route timeline */
+.modalRoute {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.modalCity {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.modalCityDot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.modalCityInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.modalCityName {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.modalDateTime {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+}
+
+.modalIcon {
+  font-size: 0.78rem;
+  color: var(--text-faint);
+}
+
+/* Duration line between cities */
+.modalDurationLine {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0 10px 7px;
+  margin-right: 6px;
+}
+
+.modalLine {
+  flex: 1;
+  border-top: 2px dashed;
+  opacity: 0.4;
+}
+
+.modalDurationBadge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 1.5px solid;
+  border-radius: 20px;
+  padding: 4px 12px;
+  white-space: nowrap;
+  background: #fff;
+}
+
+/* Details row */
+.modalDetails {
+  display: flex;
+  gap: 12px;
+  padding: 0 24px 20px;
+}
+
+.modalDetailItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 14px 10px;
+  text-align: center;
+}
+
+.modalDetailIcon {
+  font-size: 1.1rem;
+  color: var(--text-faint);
+}
+
+.modalDetailLabel {
+  font-size: 0.75rem;
+  color: var(--text-faint);
+}
+
+.modalDetailValue {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Footer */
+.modalFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px 24px;
+  border-top: 1px solid var(--border-light);
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.modalPrice {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.modalPriceLabel {
+  font-size: 0.78rem;
+  color: var(--text-faint);
+}
+
+.modalPriceValue {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1;
+}
+
+.modalCurrency {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-faint);
+}
+
+.bookButton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 14px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  direction: rtl;
+  white-space: nowrap;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+}
+
+.bookButton:hover {
+  opacity: 0.88;
+  transform: translateY(-2px);
+}
+
+.bookButton:active {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.bookButton:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.bookingAlertSuccess,
+.bookingAlertError {
+  flex: 1 1 100%;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+.bookingAlertSuccess {
+  background: #ecfdf3;
+  border: 1px solid #bbf7d0;
+  color: #15803d;
+}
+
+.bookingAlertError {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+}
+
+@media (max-width: 520px) {
+  .modal {
+    border-radius: 18px;
+    margin: 0 4px;
+  }
+
+  .modalCompany {
+    padding: 18px 18px 14px;
+  }
+
+  .modalRoute {
+    padding: 18px;
+  }
+
+  .modalDetails {
+    padding: 0 18px 16px;
+  }
+
+  .modalFooter {
+    padding: 16px 18px 20px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .bookButton {
+    justify-content: center;
+    padding: 14px;
+  }
+
+  .modalPriceValue {
+    font-size: 1.4rem;
+  }
+}
+
+
+
+

@@ -1,0 +1,62 @@
+:root {
+  /* ── Core Palette ─────────────────────────────── */
+  --primary:        #1A2E5A;   /* Deep Indigo Navy  */
+  --blue:           #2563EB;   /* Vibrant Blue      */
+  --accent:         #F59E0B;   /* Warm Amber        */
+
+  /* ── Shades ──────────────────────────────────── */
+  --primary-dark:   #111E3C;
+  --primary-mid:    #243f7a;
+  --blue-dark:      #1D4ED8;
+  --blue-light:     #EFF6FF;
+  --accent-dark:    #D97706;
+  --accent-light:   #FFFBEB;
+
+  /* ── Opacity Layers ──────────────────────────── */
+  --primary-10:     rgba(26, 46, 90,  0.10);
+  --primary-20:     rgba(26, 46, 90,  0.20);
+  --primary-60:     rgba(26, 46, 90,  0.60);
+  --primary-80:     rgba(26, 46, 90,  0.80);
+  --blue-10:        rgba(37, 99, 235, 0.10);
+  --blue-20:        rgba(37, 99, 235, 0.20);
+  --accent-10:      rgba(245, 158, 11, 0.10);
+  --accent-30:      rgba(245, 158, 11, 0.30);
+  --white-10:       rgba(255, 255, 255, 0.10);
+  --white-20:       rgba(255, 255, 255, 0.20);
+  --white-80:       rgba(255, 255, 255, 0.80);
+  --white-95:       rgba(255, 255, 255, 0.95);
+
+  /* ── Neutrals ───────────────────────────────── */
+  --white:          #FFFFFF;
+  --surface:        #F4F7FB;
+  --surface-2:      #E8EEF6;
+  --text:           #0F1B33;
+  --text-muted:     #4B5E80;
+  --text-faint:     #8A9BB8;
+  --border:         #DCE4F0;
+  --border-light:   #EDF2FA;
+}
+
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  color: var(--text);
+  background: var(--white);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
